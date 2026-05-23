@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">emacs-mux expected UX diagram</title>
+  <desc id="desc">Wireframe diagram of the implemented emacs-mux user experience, including collapsible workspace sidebar, automatic initial shell surface, split panes, clickable surface tabs, and agent restore flow.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f7f1e8; }
+      .frame { fill: #fffdf8; stroke: #2a211c; stroke-width: 3; }
+      .panel { fill: #fcfaf5; stroke: #2a211c; stroke-width: 2; }
+      .panel-soft { fill: #f2eadf; stroke: #6a5649; stroke-width: 1.5; }
+      .sidebar { fill: #efe2d1; stroke: #2a211c; stroke-width: 2; }
+      .tab { fill: #e6d4bf; stroke: #6a5649; stroke-width: 1.5; }
+      .tab-active { fill: #d98f3c; stroke: #2a211c; stroke-width: 1.5; }
+      .workspace-active { fill: #d98f3c; stroke: #2a211c; stroke-width: 1.5; }
+      .workspace { fill: #f8f0e6; stroke: #6a5649; stroke-width: 1.5; }
+      .badge { fill: #b33a2f; stroke: #2a211c; stroke-width: 1.5; }
+      .callout { fill: #fff7ea; stroke: #2a211c; stroke-width: 2; }
+      .arrow { stroke: #2a211c; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead); }
+      .arrow-soft { stroke: #6a5649; stroke-width: 2; fill: none; marker-end: url(#arrowheadSoft); stroke-dasharray: 8 6; }
+      .label { font-family: "Iosevka", "JetBrains Mono", monospace; font-size: 22px; fill: #2a211c; }
+      .small { font-family: "Iosevka", "JetBrains Mono", monospace; font-size: 18px; fill: #2a211c; }
+      .tiny { font-family: "Iosevka", "JetBrains Mono", monospace; font-size: 15px; fill: #2a211c; }
+      .title { font-family: "IBM Plex Sans", "Segoe UI", sans-serif; font-size: 34px; font-weight: 700; fill: #2a211c; }
+      .subtitle { font-family: "IBM Plex Sans", "Segoe UI", sans-serif; font-size: 18px; fill: #5f4d41; }
+      .term { font-family: "Iosevka", "JetBrains Mono", monospace; font-size: 17px; fill: #25422c; }
+      .muted { fill: #6a5649; }
+      .accent { fill: #8b3f15; }
+    </style>
+
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2a211c"/>
+    </marker>
+    <marker id="arrowheadSoft" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6a5649"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1100"/>
+
+  <text class="title" x="56" y="58">emacs-mux expected UX</text>
+  <text class="subtitle" x="56" y="90">Emacs-native cmux workflow: workspace-first navigation, automatic shell startup, clickable pane controls, and resumable agent context.</text>
+
+  <rect class="frame" x="50" y="130" width="1120" height="830" rx="18"/>
+  <rect class="panel-soft" x="50" y="130" width="1120" height="44" rx="18"/>
+  <text class="small" x="74" y="158">Emacs frame / perspective</text>
+  <text class="tiny muted" x="896" y="158">M-x emux   C-c m   restore last session</text>
+
+  <rect class="sidebar" x="70" y="195" width="250" height="735" rx="14"/>
+  <text class="label" x="92" y="228">Workspaces</text>
+  <text class="tiny muted" x="92" y="252">collapsible sidebar = workspace navigation</text>
+
+  <rect class="workspace-active" x="88" y="278" width="214" height="88" rx="12"/>
+  <text class="small" x="106" y="308">1  paperclip</text>
+  <text class="tiny" x="106" y="334">main branch   3 panes</text>
+  <text class="tiny" x="106" y="356">Codex + Claude active</text>
+
+  <rect class="workspace" x="88" y="384" width="214" height="88" rx="12"/>
+  <text class="small" x="106" y="414">2  emacs-mux</text>
+  <text class="tiny" x="106" y="440">feature/design   2 panes</text>
+  <text class="tiny" x="106" y="462">Kiro waiting for input</text>
+
+  <rect class="workspace" x="88" y="490" width="214" height="88" rx="12"/>
+  <text class="small" x="106" y="520">3  blog-post</text>
+  <text class="tiny" x="106" y="546">done   unread notification</text>
+  <circle class="badge" cx="278" cy="518" r="15"/>
+  <text class="tiny" x="272" y="523" fill="#fffdf8">1</text>
+
+  <rect class="workspace" x="88" y="596" width="214" height="88" rx="12"/>
+  <text class="small" x="106" y="626">4  remote-prod</text>
+  <text class="tiny" x="106" y="652">ssh   port 3000 open</text>
+  <text class="tiny" x="106" y="674">Codex resumed</text>
+
+  <rect class="panel-soft" x="88" y="810" width="214" height="96" rx="12"/>
+  <text class="tiny" x="106" y="840">Sidebar actions</text>
+  <text class="tiny" x="106" y="866">[New Surface]</text>
+  <text class="tiny" x="106" y="888">workspace rows are clickable</text>
+
+  <rect class="panel" x="345" y="195" width="795" height="735" rx="14"/>
+  <rect class="panel-soft" x="365" y="215" width="755" height="46" rx="10"/>
+  <text class="small" x="388" y="244">paperclip</text>
+  <text class="tiny muted" x="510" y="244">/home/dacz/Projects/paperclip</text>
+  <text class="tiny accent" x="922" y="244">status: running</text>
+  <text class="tiny muted" x="1000" y="244">3 unread cleared</text>
+
+  <rect class="panel" x="365" y="285" width="470" height="290" rx="12"/>
+  <rect class="panel-soft" x="385" y="300" width="118" height="28" rx="8"/>
+  <text class="tiny" x="397" y="319">[Hide Workspaces]</text>
+  <rect class="panel-soft" x="511" y="300" width="92" height="28" rx="8"/>
+  <text class="tiny" x="522" y="319">[Split Right]</text>
+  <rect class="panel-soft" x="611" y="300" width="96" height="28" rx="8"/>
+  <text class="tiny" x="622" y="319">[Split Below]</text>
+  <rect class="tab-active" x="385" y="338" width="118" height="34" rx="8"/>
+  <text class="tiny" x="403" y="360">Codex</text>
+  <text class="tiny muted" x="486" y="360">x</text>
+  <rect class="tab" x="509" y="338" width="132" height="34" rx="8"/>
+  <text class="tiny" x="528" y="360">shell logs</text>
+  <text class="tiny muted" x="620" y="360">x</text>
+  <text class="tiny muted" x="690" y="360">pane 1</text>
+
+  <rect class="panel-soft" x="385" y="384" width="430" height="169" rx="10"/>
+  <text class="term" x="404" y="415">$ codex resume 019c...</text>
+  <text class="term" x="404" y="447">Loaded previous conversation context</text>
+  <text class="term" x="404" y="479">Planning patch for parser regression</text>
+  <text class="term" x="404" y="511">Running tests in background...</text>
+  <text class="tiny muted" x="404" y="539">surface metadata: cwd, title, command, backend, agent kind, native session id</text>
+
+  <rect class="panel" x="855" y="285" width="265" height="290" rx="12"/>
+  <rect class="panel-soft" x="875" y="300" width="118" height="28" rx="8"/>
+  <text class="tiny" x="887" y="319">[Hide Workspaces]</text>
+  <rect class="tab-active" x="875" y="338" width="145" height="34" rx="8"/>
+  <text class="tiny" x="894" y="360">Claude Code</text>
+  <text class="tiny muted" x="1006" y="360">x</text>
+  <text class="tiny muted" x="1032" y="360">pane 2</text>
+  <rect class="panel-soft" x="875" y="384" width="225" height="169" rx="10"/>
+  <text class="term" x="892" y="415">$ claude --resume sess...</text>
+  <text class="term" x="892" y="447">Analyzing failing review thread</text>
+  <text class="term" x="892" y="479">Needs user decision on scope</text>
+  <circle class="badge" cx="1076" cy="371" r="14"/>
+  <text class="tiny" x="1070" y="376" fill="#fffdf8">!</text>
+  <text class="tiny muted" x="892" y="539">background alerts mark workspace unread</text>
+
+  <rect class="panel" x="365" y="598" width="755" height="312" rx="12"/>
+  <rect class="panel-soft" x="385" y="612" width="118" height="28" rx="8"/>
+  <text class="tiny" x="397" y="631">[Show Workspaces]</text>
+  <rect class="panel-soft" x="511" y="612" width="92" height="28" rx="8"/>
+  <text class="tiny" x="522" y="631">[Split Right]</text>
+  <rect class="panel-soft" x="611" y="612" width="96" height="28" rx="8"/>
+  <text class="tiny" x="622" y="631">[Split Below]</text>
+  <rect class="tab-active" x="385" y="650" width="118" height="34" rx="8"/>
+  <text class="tiny" x="407" y="672">Kiro CLI</text>
+  <text class="tiny muted" x="487" y="672">x</text>
+  <rect class="tab" x="519" y="650" width="118" height="34" rx="8"/>
+  <text class="tiny" x="544" y="672">notes</text>
+  <text class="tiny muted" x="620" y="672">x</text>
+  <text class="tiny muted" x="1042" y="672">pane 3</text>
+
+  <rect class="panel-soft" x="385" y="696" width="715" height="194" rx="10"/>
+  <text class="term" x="404" y="730">$ /bin/bash</text>
+  <text class="term" x="404" y="762">Automatic initial shell surface on startup</text>
+  <text class="term" x="404" y="794">$ kiro-cli chat --resume-id 8f2...</text>
+  <text class="term" x="404" y="826">Restored session for /home/dacz/Projects/emacs-mux</text>
+  <text class="tiny muted" x="404" y="866">multiple surfaces per pane, clickable tabs, close x, and local pane actions</text>
+
+  <rect class="callout" x="1200" y="148" width="345" height="158" rx="16"/>
+  <text class="label" x="1222" y="184">1. Session entry</text>
+  <text class="tiny" x="1222" y="214">Start in a dedicated Emacs work area with:</text>
+  <text class="tiny" x="1222" y="238">- workspace list on the left</text>
+  <text class="tiny" x="1222" y="260">- active workspace in the main layout</text>
+  <text class="tiny" x="1222" y="282">- an initial shell surface immediately</text>
+
+  <rect class="callout" x="1200" y="332" width="345" height="174" rx="16"/>
+  <text class="label" x="1222" y="368">2. Workspace-first navigation</text>
+  <text class="tiny" x="1222" y="398">Each workspace summarizes the project, branch,</text>
+  <text class="tiny" x="1222" y="420">agent state, unread activity, and remote hints.</text>
+  <text class="tiny" x="1222" y="452">The sidebar can collapse completely, and pane headers</text>
+  <text class="tiny" x="1222" y="474">always provide a Show or Hide Workspaces control.</text>
+
+  <rect class="callout" x="1200" y="530" width="345" height="192" rx="16"/>
+  <text class="label" x="1222" y="566">3. Pane and surface model</text>
+  <text class="tiny" x="1222" y="596">A workspace contains split panes.</text>
+  <text class="tiny" x="1222" y="618">A pane can contain multiple surfaces as clickable tabs.</text>
+  <text class="tiny" x="1222" y="650">Each tab has a close button, and each pane header also</text>
+  <text class="tiny" x="1222" y="672">contains local split controls for that exact pane.</text>
+  <text class="tiny" x="1222" y="704">This matches cmux without abandoning Emacs windows.</text>
+
+  <rect class="callout" x="1200" y="746" width="345" height="166" rx="16"/>
+  <text class="label" x="1222" y="782">4. Attention and restore</text>
+  <text class="tiny" x="1222" y="812">Unread badges and alerts bubble up from surfaces</text>
+  <text class="tiny" x="1222" y="834">to workspaces.</text>
+  <text class="tiny" x="1222" y="866">On restart, emacs-mux restores layout, recreates shell</text>
+  <text class="tiny" x="1222" y="888">surfaces, then sends agent-native resume commands.</text>
+
+  <path class="arrow" d="M 320 320 C 370 320, 370 320, 365 320"/>
+  <path class="arrow" d="M 1120 430 C 1170 430, 1170 420, 1200 420"/>
+  <path class="arrow" d="M 1120 750 C 1170 750, 1170 808, 1200 808"/>
+  <path class="arrow-soft" d="M 457 338 C 457 280, 1300 280, 1300 306"/>
+  <path class="arrow-soft" d="M 986 349 C 986 290, 1350 290, 1350 520"/>
+
+  <rect class="callout" x="76" y="980" width="1468" height="84" rx="16"/>
+  <text class="small" x="102" y="1015">Primary UX rule</text>
+  <text class="tiny" x="102" y="1046">The user experience should feel like “project workspaces with live agent terminals” rather than “a pile of terminal buffers.” Startup should open a real shell immediately, and layout, tabs, and restore controls should stay visible and direct.</text>
+</svg>
